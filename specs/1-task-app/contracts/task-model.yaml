@@ -1,0 +1,91 @@
+# Task Model Contract
+# Task Management Console App (Phase I – In-Memory)
+
+model:
+  name: Task
+  description: Represents a single task in the task management system
+
+  fields:
+    id:
+      type: integer
+      required: true
+      description: Unique positive integer identifier, auto-generated
+      example: 1
+
+    title:
+      type: string
+      required: true
+      min_length: 1
+      max_length: 200
+      description: Short description of the task
+      example: "Buy groceries"
+
+    description:
+      type: string
+      required: false
+      max_length: 2000
+      nullable: true
+      default: null
+      description: Detailed information about the task
+      example: "Milk, bread, eggs, cheese"
+
+    priority:
+      type: string
+      required: false
+      nullable: true
+      allowed_values: [high, medium, low]
+      default: null
+      description: Importance level of the task
+      example: "high"
+
+    category:
+      type: string
+      required: false
+      max_length: 50
+      nullable: true
+      default: null
+      description: Tag for grouping tasks
+      example: "personal"
+
+    completed:
+      type: boolean
+      required: false
+      default: false
+      description: Completion status of the task
+      example: false
+
+    created_at:
+      type: datetime
+      required: true
+      description: Timestamp when task was created
+      example: "2026-01-01T10:30:00"
+
+    due_date:
+      type: datetime
+      required: false
+      nullable: true
+      default: null
+      description: Optional deadline for the task
+      example: null
+
+  validation_rules:
+    - title must not be empty or whitespace-only
+    - priority must be one of: high, medium, low (case-insensitive)
+    - category must be non-empty if provided
+    - ID must be unique within the repository
+
+  priority_order:
+    - high (highest priority)
+    - medium
+    - low
+    - null (no priority assigned, lowest)
+
+  example:
+    id: 1
+    title: "Buy groceries"
+    description: "Milk, bread, eggs, cheese"
+    priority: "high"
+    category: "personal"
+    completed: false
+    created_at: "2026-01-01T10:30:00"
+    due_date: null

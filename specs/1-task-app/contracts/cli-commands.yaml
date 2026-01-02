@@ -1,0 +1,173 @@
+# CLI Command Contracts
+# Task Management Console App (Phase I – In-Memory)
+
+commands:
+  add:
+    description: Create a new task
+    usage: python todo.py add "Title" [-d "Description"] [-p high|medium|low] [-c category]
+    arguments:
+      - name: title
+        type: string
+        required: true
+        description: Task title (1-200 characters)
+      - name: description
+        type: string
+        required: false
+        short: -d
+        description: Task description (optional)
+      - name: priority
+        type: string
+        required: false
+        short: -p
+        choices: [high, medium, low]
+        description: Task priority (optional)
+      - name: category
+        type: string
+        required: false
+        short: -c
+        description: Task category/tag (optional)
+    output:
+      success: "Task created: ID {id} - {title}"
+      error: "Error: {message}"
+    exit_codes:
+      success: 0
+      usage_error: 2
+      validation_error: 1
+
+  list:
+    description: Display all tasks
+    usage: python todo.py list [--status pending|completed] [--priority high|medium|low] [--category CATEGORY] [--sort priority|date|title]
+    arguments:
+      - name: status
+        type: string
+        required: false
+        description: Filter by completion status
+      - name: priority
+        type: string
+        required: false
+        description: Filter by priority level
+      - name: category
+        type: string
+        required: false
+        description: Filter by category
+      - name: sort
+        type: string
+        required: false
+        default: date
+        choices: [priority, date, title]
+        description: Sort order for results
+    output:
+      success: Tabular display of matching tasks
+      empty: "No tasks found."
+    exit_codes:
+      success: 0
+      error: 1
+
+  view:
+    description: Show details of a specific task
+    usage: python todo.py view <id>
+    arguments:
+      - name: id
+        type: integer
+        required: true
+        description: Task ID to display
+    output:
+      success: Full task details in formatted display
+      error: "Error: Task with ID {id} not found"
+    exit_codes:
+      success: 0
+      not_found: 1
+      usage_error: 2
+
+  complete:
+    description: Toggle task completion status
+    usage: python todo.py complete <id>
+    arguments:
+      - name: id
+        type: integer
+        required: true
+        description: Task ID to toggle
+    output:
+      success: "Task {id} marked as {status}"
+      error: "Error: Task with ID {id} not found"
+    exit_codes:
+      success: 0
+      not_found: 1
+      usage_error: 2
+
+  update:
+    description: Update task details
+    usage: python todo.py update <id> [--title "New Title"] [--description "New Desc"] [--priority high|medium|low] [--category "New Category"]
+    arguments:
+      - name: id
+        type: integer
+        required: true
+        description: Task ID to update
+      - name: title
+        type: string
+        required: false
+        description: New task title
+      - name: description
+        type: string
+        required: false
+        description: New task description
+      - name: priority
+        type: string
+        required: false
+        choices: [high, medium, low]
+        description: New priority level
+      - name: category
+        type: string
+        required: false
+        description: New category
+    output:
+      success: "Task {id} updated successfully"
+      error: "Error: {message}"
+    exit_codes:
+      success: 0
+      not_found: 1
+      validation_error: 1
+      usage_error: 2
+
+  delete:
+    description: Delete a task
+    usage: python todo.py delete <id> [--confirm]
+    arguments:
+      - name: id
+        type: integer
+        required: true
+        description: Task ID to delete
+      - name: confirm
+        type: flag
+        required: false
+        description: Skip confirmation prompt
+    output:
+      success: "Task {id} deleted"
+      error: "Error: {message}"
+    exit_codes:
+      success: 0
+      not_found: 1
+      cancelled: 0
+      usage_error: 2
+
+  search:
+    description: Search tasks by keyword
+    usage: python todo.py search "keyword"
+    arguments:
+      - name: keyword
+        type: string
+        required: true
+        description: Search term (matches title or description)
+    output:
+      success: Tabular display of matching tasks
+      empty: "No tasks found matching '{keyword}'"
+    exit_codes:
+      success: 0
+      error: 1
+
+  help:
+    description: Show help message
+    usage: python todo.py [command]
+    output: Help text for all commands or specific command
+    exit_codes:
+      success: 0

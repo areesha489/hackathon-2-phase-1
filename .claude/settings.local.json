@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch:*)",
+      "Bash(pwsh -File:*)",
+      "Bash(git checkout:*)",
+      "Bash(git rev-parse:*)"
+    ]
+  }
+}

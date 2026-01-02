@@ -1,0 +1,10 @@
+# Task Management Console App Dependencies
+
+# Production dependencies (stdlib only - no external packages)
+# - argparse: CLI argument parsing
+# - datetime: Date/time handling
+# - typing: Type hints
+
+# Development dependencies
+pytest>=7.0.0
+pytest-cov>=4.0.0
